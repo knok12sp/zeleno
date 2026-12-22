@@ -114,6 +114,13 @@ npm run tauri build -- --no-bundle   # bare release binary only
   - Both bundles carry `libsteam_api.so` in `/usr/lib/zeleno` (the AppImage also
     has it in `/usr/lib`), so mod subscription works without extra install steps.
 
+When building release bundles for distribution, remap build-machine paths so the
+binaries do not contain your home directory:
+
+```bash
+RUSTFLAGS="--remap-path-prefix=$HOME=/home/builder" npm run tauri build
+```
+
 If Steam is installed somewhere non-standard, set the Steam folder override in
 Settings. The path must be an existing directory that contains `steamapps`.
 
