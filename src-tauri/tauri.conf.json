@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zeleno",
+  "version": "0.1.0",
+  "identifier": "dev.zeleno.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Zeleno — DayZ Launcher",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 1040,
+        "minHeight": 660,
+        "resizable": true,
+        "center": true,
+        "theme": "Light"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost ws://127.0.0.1:1420 http://127.0.0.1:1420"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["appimage", "deb"],
+    "category": "Game",
+    "shortDescription": "Linux DayZ launcher",
+    "longDescription": "Zeleno is a native Linux server browser and mod launcher for DayZ. It browses the DZSA server list, resolves required Workshop mods, prepares Proton symlinks and launches the game through Steam.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "appimage": {
+        "files": {
+          "/usr/lib/zeleno/libsteam_api.so": "vendor/steam/libsteam_api.so"
+        }
+      },
+      "deb": {
+        "files": {
+          "/usr/lib/zeleno/libsteam_api.so": "vendor/steam/libsteam_api.so"
+        }
+      }
+    }
+  }
+}
