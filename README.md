@@ -7,6 +7,48 @@ and starts DayZ through Steam straight into the server you picked.
 It is an unofficial, community-built alternative to DZSA Launcher, which only ships
 for Windows. Built with Tauri 2 (Rust backend, React + TypeScript UI).
 
+## Install
+
+Prebuilt packages are attached to the [latest release](https://github.com/knok12sp/zeleno/releases/latest).
+Nothing is installed system-wide unless you use the `.deb`.
+
+### AppImage — any x86-64 Linux distro (recommended)
+
+```bash
+# download Zeleno_0.1.0_amd64.AppImage from Releases, then:
+chmod +x Zeleno_0.1.0_amd64.AppImage
+./Zeleno_0.1.0_amd64.AppImage
+```
+
+Optional: move it to `~/.local/bin` (or `~/Applications`) and make a desktop
+shortcut for it. The AppImage needs FUSE (on Debian/Ubuntu: `libfuse2` or
+`libfuse2t64`). Without FUSE, run it with
+`./Zeleno_0.1.0_amd64.AppImage --appimage-extract-and-run`, or use the `.deb`.
+
+### Debian / Ubuntu — `.deb`
+
+```bash
+sudo apt install ./Zeleno_0.1.0_amd64.deb
+zeleno
+```
+
+The package depends on `libwebkit2gtk-4.1-0` and `libgtk-3-0` and installs
+`/usr/bin/zeleno`, the desktop entry, the icon and `/usr/lib/zeleno/libsteam_api.so`.
+On Arch-based distros (CachyOS, Arch, EndeavourOS, …) use the AppImage.
+
+### What you need
+
+- x86-64 Linux with GTK 3 and WebKitGTK 4.1 (`webkit2gtk-4.1`), plus `xdg-utils` for
+  the **Open folder** and per-mod **Open in Steam** buttons.
+- **Steam running and logged in** to the account that owns DayZ, with **DayZ
+  installed** (Steam app 221100). **Get missing mods** subscribes and downloads
+  through that running Steam client.
+- No installer, no background service, no telemetry. Settings live in
+  `~/.config/zeleno/settings.json`, cache in `~/.cache/zeleno/servers.json`.
+
+Release assets are built from the tagged source. Checksums ship as `SHA256SUMS`;
+verify with `sha256sum -c SHA256SUMS` in the download folder.
+
 ## Features
 
 - **Server browser** over the live DZSA list (~10,000 servers): search by name, IP,
